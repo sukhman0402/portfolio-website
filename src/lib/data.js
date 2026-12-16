@@ -58,6 +58,9 @@ import { myAlumnusShortCaseStudy } from "./myAlumnusShortCaseStudy";
 import { myAlumnusLongCaseStudy } from "./myAlumnusLongCaseStudy";
 import { swiggyCaseStudy } from "./swiggyCaseStudy";
 import { swiggyShortCaseStudy, HANDBOOK as SWIGGY_HANDBOOK } from "./swiggyShortCaseStudy";
+import { bikeDashboardCaseStudy } from "./bikeDashboardCaseStudy";
+import { bikeDashboardShortCaseStudy, RESEARCH_SITE as BIKE_DASHBOARD_RESEARCH_SITE } from "./bikeDashboardShortCaseStudy";
+import { bikeDashboardLongCaseStudy, SIMULATOR as BIKE_DASHBOARD_SIMULATOR } from "./bikeDashboardLongCaseStudy";
 import { swiggyLongCaseStudy } from "./swiggyLongCaseStudy";
  
 // `industry` (Sukhman, 2026-10-07): shown in grey after the project name in
@@ -273,14 +276,31 @@ export const projects = [
     description:
       "A redesigned motorcycle instrument-cluster UI focused on rider readability and cognitive load in motion",
     descriptionMore:
-      ", backed by a 194-respondent survey, the ISO 15008 and ISO 6727 standards, and a Ducati brand style guide benchmark.",
+      ", built on a 194-rider survey and the AIS-071 and ISO 6727 tell-tale standards, with a coded simulator of the final screen.",
     tag: "Automotive HMI",
+    industry: "Automotive",
     ctaLabel: "View Project",
-    externalUrl:
-      "https://www.behance.net/gallery/249666485/Bike-Dashboard-Design",
+    // externalUrl removed 2026-12-17 (Sukhman): the Highlights are live, so
+    // "View Project" opens /projects/bike-dashboard-design.
+    // Behance: https://www.behance.net/gallery/249666485/Bike-Dashboard-Design
+    // Left-panel link to the survey analysis site (own repo
+    // sukhman0402/bike-dashboard-research on Vercel).
+    // "View Prototype" opens the coded Road-screen simulator (own repo
+    // sukhman0402/bike-dashboard-sim on Vercel, 2026-12-17).
+    prototypeLink: BIKE_DASHBOARD_SIMULATOR,
+    researchLink: BIKE_DASHBOARD_RESEARCH_SITE,
     ...coverSet("bike-dashboard-design"),
     featured: false,
-    ...buildDetailFields(4),
+    // Top block: src > lib > bikeDashboardCaseStudy.js. Highlights (5 steps):
+    // src > lib > bikeDashboardShortCaseStudy.js.
+    ...bikeDashboardCaseStudy,
+    sections: bikeDashboardShortCaseStudy.sections,
+    endLinks: bikeDashboardShortCaseStudy.endLinks,
+    // Deep Dive (13 chapters): src > lib > bikeDashboardLongCaseStudy.js on
+    // /projects/bike-dashboard-design/full.
+    long: bikeDashboardLongCaseStudy,
+    // Every arrow is the site chevron, right-aligned (as on Swiggy).
+    chevronLinks: true,
   },
 ];
  
@@ -600,8 +620,8 @@ export const timelinePoints = [
   { id: 24, x: 833, cluster: 5,
     logo: "/images/timeline/24-bike-dashboard-design.png",
     title: "Bike Dashboard Design",
-    description: "A motorcycle instrument-cluster redesign built for readability in motion. Backed by a 194-person survey, ISO 15008 and ISO 6727, and a Ducati style benchmark.",
-    tag: "Automotive", software: "Figma", link: "https://www.behance.net/gallery/249666485/Bike-Dashboard-Design" },
+    description: "A motorcycle instrument-cluster redesign built for readability in motion. Backed by a 194-rider survey and the AIS-071 and ISO 6727 standards, with a coded simulator.",
+    tag: "Automotive", software: "Figma, Figma Make", link: "/projects/bike-dashboard-design" },
   { id: 25, x: 858, cluster: 5,
     logo: "/images/timeline/25-heuristic-evaluation.png",
     title: "Heuristic Evaluation",

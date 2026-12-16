@@ -9,6 +9,7 @@ import MyjioDeepDive from "@/components/MyjioDeepDive";
 import UnSdgsDeepDive from "@/components/UnSdgsDeepDive";
 import MyAlumnusDeepDive from "@/components/MyAlumnusDeepDive";
 import SwiggyDeepDive from "@/components/SwiggyDeepDive";
+import BikeDashboardDeepDive from "@/components/BikeDashboardDeepDive";
 import ProjectPager from "@/components/ProjectPager";
 import Footer from "@/components/Footer";
 import { projects, getProjectBySlug } from "@/lib/data";
@@ -30,7 +31,9 @@ import { projects, getProjectBySlug } from "@/lib/data";
 // UnSdgsDeepDive.js, AI Workflow Automation reference, 2026-10-10); "myalumnus"
 // is My Alumnus' (src > components > MyAlumnusDeepDive.js, Nexa reference,
 // 2026-10-10); "swiggy" is Swiggy Agent Desk's (src > components >
-// SwiggyDeepDive.js, Sistema de NPS reference, 2026-11-11); no value
+// SwiggyDeepDive.js, Sistema de NPS reference, 2026-11-11); "bikedashboard"
+// is Bike Dashboard Design's (src > components > BikeDashboardDeepDive.js,
+// XYRON reference, 2026-12-17); no value
 // means Drive Wise's GeoTab modules.
 // A project with only `fullSections` keeps the older layout
 // (ProjectHeroTop + ProjectTopics).
@@ -99,6 +102,7 @@ export default async function FullCaseStudyPage({ params }) {
     : long.renderer === "unsdgs" ? UnSdgsDeepDive
     : long.renderer === "myalumnus" ? MyAlumnusDeepDive
     : long.renderer === "swiggy" ? SwiggyDeepDive
+    : long.renderer === "bikedashboard" ? BikeDashboardDeepDive
     : LongCaseStudy;
   return (
     <>

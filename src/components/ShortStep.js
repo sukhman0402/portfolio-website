@@ -92,6 +92,29 @@ export function ShortStep({ section, index }) {
   );
 }
 
+// Bike Dashboard (2026-12-17): `figure` = one image across the 3 case-study
+// columns (an annotated screen, a cockpit photo), with optional numbered keys
+// that snap to the 3 columns underneath and an optional grey note.
+function Figure({ v }) {
+  return (
+    <>
+      <Image src={v.img.src} alt={v.img.alt} width={v.img.width} height={v.img.height} sizes="1030px" className={s.figImg} />
+      {v.keys?.length > 0 && (
+        <div className={`${s.g3} ${s.figKeys}`}>
+          {v.keys.map((k) => (
+            <div key={k.no}>
+              <span className={`${s.rlab} ${k.accent ? s.accentText : ""}`}>{k.no}</span>
+              <div className={`${s.ft} ${s.gap6}`}>{k.title}</div>
+              <p className={s.small}>{k.text}</p>
+            </div>
+          ))}
+        </div>
+      )}
+      <Note text={v.note} />
+    </>
+  );
+}
+
 // --------------------------------------------------------------------------
 // Visuals: one component per kind. Accent once per visual.
 function Visual({ v }) {
@@ -144,6 +167,9 @@ function Visual({ v }) {
     // My Alumnus (2026-10-10)
     case "sides":
       return <Sides v={v} />;
+    // Bike Dashboard (2026-12-17): one wide image across all 3 columns
+    case "figure":
+      return <Figure v={v} />;
     // Swiggy Agent Desk (2026-11-10): its own visuals, kinds starting "sw"
     default:
       return v.kind?.startsWith("sw") ? <SwiggyVisual v={v} /> : null;

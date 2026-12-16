@@ -323,3 +323,9 @@
   .vidWide > div:first-child { grid-column: 1 / -1; }
   .g4.st4 { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 28px; column-gap: 16px; }
 }
+
+/* Bike Dashboard (2026-12-17): `figure` kind, and row gaps when screens wrap */
+.figImg { display: block; width: 100%; height: auto; }
+.figKeys { row-gap: 22px; margin-top: 28px; }
+.shots { row-gap: 40px; }
+@media (max-width: 767px) { .figKeys { grid-template-columns: 1fr; } }
