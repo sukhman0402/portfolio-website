@@ -392,6 +392,30 @@ export const research = [
     comingSoon: false,
     ...buildDetailFields(4, { closingBodyIndex: 1 }),
   },
+  {
+    slug: "bike-dashboard-research",
+    index: "05",
+    title: "Bike Dashboard: Survey Analysis",
+    // summary = the homepage Research list's one-liner (complete, no ".." on
+    // desktop, so it must fit one line at 1280px+). See ResearchRow.js.
+    // The homepage shows research.slice(0, 4), so row 05 appears on
+    // /research only.
+    summary:
+      "A survey analysis of what two-wheeler riders check, want and struggle to read on a dashboard.",
+    description:
+      "A survey analysis for the Bike Dashboard Design project, on what two-wheeler riders check, want and struggle to read",
+    descriptionMore:
+      " on a dashboard, with interactive charts on reading conditions, feature priorities and group differences.",
+    tag: "Automotive · UX Research",
+    ctaLabel: "View Project",
+    // Standalone research site (own repo sukhman0402/bike-dashboard-research
+    // on Vercel). Same URL as BIKE_DASHBOARD_RESEARCH_SITE, the link on the
+    // Bike Dashboard project page.
+    externalUrl: BIKE_DASHBOARD_RESEARCH_SITE,
+    ...coverSet("bike-dashboard-research"),
+    comingSoon: false,
+    ...buildDetailFields(3),
+  },
 ];
  
 // Cover images (2026-09-29, direct instruction): each project / research
